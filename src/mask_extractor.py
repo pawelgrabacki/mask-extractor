@@ -14,19 +14,23 @@ def create_mask():
     for f in os.listdir("."):
         if f.lower().endswith(".png"):
             found = True
-            img = Image.open(f).convert("RGBA")
-            alpha = img.getchannel("A")
-            fn, _ = os.path.splitext(f)
-            alpha.save(f"masks/{fn}_mask.png")
-            print(f"{f} is done")
+            try:
+                with Image.open(f) as img:
+                    alpha = img.convert("RGBA").getchannel("A")
+                fn, _ = os.path.splitext(f)
+                alpha.save(f"masks/{fn}_mask.png")
+                print(f"{f} is done")
+            except OSError as e:
+                print(f"{f} failed: {e}")
 
     if not found:
         print("No PNG files found.")
 
 
-# Create 'masks' directory if it doesn't exist
-os.makedirs("masks", exist_ok=True)
+if __name__ == "__main__":
+    # Create 'masks' directory if it doesn't exist
+    os.makedirs("masks", exist_ok=True)
 
-create_mask()
-print("Done!")
-time.sleep(4)
+    create_mask()
+    print("Done!")
+    time.sleep(4)
