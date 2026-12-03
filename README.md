@@ -4,24 +4,28 @@ A Python/Pillow tool that extracts the alpha (transparency) channel from PNG fil
 
 ![mask-extractor demo](docs/mask_extractor.gif)
 
-**Features**
+## Features
 
 - Processes every `.png` file in the current directory in one run
 - Saves masks to a `masks/` folder, created automatically
 - Names output files `<original_name>_mask.png`
 
-**Requirements**
+## Requirements
 
-- Python 3.6+
-- Pillow
+- Python 3.8+
+- Pillow (listed in `requirements.txt`)
+
+## Installation
 
 ```bash
-pip install Pillow
+git clone https://github.com/pawelgrabacki/mask-extractor.git
+cd mask-extractor
+pip install -r requirements.txt
 ```
 
-**Usage**
+## Usage
 
-1. Place the script in the folder with your PNG files.
+1. Place `src/mask_extractor.py` in the folder with your PNG files.
 2. Run it:
 
 ```bash
@@ -30,7 +34,7 @@ python mask_extractor.py
 
 3. Collect your masks from the `masks/` folder.
 
-**Notes**
+## Notes
 
 - Only the top level of the current folder is scanned, not subfolders.
 - Images without transparency produce solid white masks.
